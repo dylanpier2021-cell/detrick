@@ -56,7 +56,7 @@ META_PIXEL_ID = "1433268207427924"
 # GoHighLevel (LeadConnector) chat widget, from the sub-account's Sites > Chat Widget embed code.
 # Loaded on the visitor's first scroll, tap or mouse move so it doesn't slow the first paint.
 # Empty string = no chat widget.
-CHAT_WIDGET_ID = "6b179cdcc103c4765122f15e"
+CHAT_WIDGET_ID = "6b0a593f90610acc7865cf23"
 
 # ---- Reviews ---------------------------------------------------------------------------
 # CONFIRM: 5.0 from 7 reviews is what HomeAdvisor/Angi show. Swap in the Google numbers
