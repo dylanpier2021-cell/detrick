@@ -60,13 +60,10 @@ Turn on Brotli/gzip if the host doesn't by default.
 
 ## Before launch
 
-1. **Form endpoint.** Set `FORM_ENDPOINT` in `src/biz.py` and rebuild. Until then the form tells people to
-   call. In GoHighLevel (Diedrich Epoxy Flooring sub-account): Automation > Create Workflow > Start from scratch >
-   trigger **Inbound Webhook** > copy the URL. Paste it into `FORM_ENDPOINT`, rebuild, deploy and send one test lead
-   so GHL can see the fields. Then add **Create/Update Contact** (map `name`, `phone`, `city`), add a tag such as
-   `website-lead`, and notify the owner. The form sends `name, phone, city, project, size, sms_consent, page,
-   submitted_at` plus `utm_*`, `gclid`, `fbclid`, `msclkid`, `landing`, `referrer`. If the test lead doesn't arrive,
-   set `FORM_ENCODING = "no-cors"` and try again.
+1. **Form endpoint: connected.** `FORM_ENDPOINT` in `src/biz.py` posts to the GoHighLevel inbound webhook in the
+   Diedrich Epoxy Flooring sub-account (workflow "0. Website Form - Inbound Webhook"). The form sends `name, phone,
+   city, project, size, sms_consent, page, submitted_at` plus `utm_*`, `gclid`, `fbclid`, `msclkid`, `landing`,
+   `referrer`. After launch, send one real lead from the live site and check it lands in GHL.
 2. **Phone number.** The site uses `(815) 988-2389`, the owner's number on the GoHighLevel sub-account and the
    "alternate" on the old site. The old site's main line, `(815) 200-1290`, looks like a Hibu tracking number and
    was dropped. Confirm with the owner and make sure Google Business Profile shows the same number.
