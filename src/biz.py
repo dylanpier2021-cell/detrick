@@ -41,9 +41,11 @@ COLOR_CHART = "https://online.flippingbook.com/view/1048544607/"
 GOOGLE_SITE_VERIFICATION = "xPK74KfH6YliM_my8PReeYVJhKJNwIdpliSQERp-RVU"
 
 # ---- Lead form -------------------------------------------------------------------------
-# LAUNCH BLOCKER: set this to where leads should go (GoHighLevel inbound webhook,
+# GoHighLevel inbound webhook in the Diedrich Epoxy Flooring sub-account
+# (workflow "0. Website Form - Inbound Webhook"). Accepts JSON with CORS, tested Dec 2026.
+# Previously: set this to where leads should go (GoHighLevel inbound webhook,
 # Formspree, Zapier hook, etc.). Until it's set the form tells visitors to call instead.
-FORM_ENDPOINT = "REPLACE_WITH_FORM_ENDPOINT"
+FORM_ENDPOINT = "https://services.leadconnectorhq.com/hooks/cIEdwL4mQ9XSr26tGI6A/webhook-trigger/jArgroLBbc7jlD0MBBlN"
 FORM_ENCODING = "json"                # "json", "form" (urlencoded) or "no-cors" (webhooks without CORS headers)
 
 # ---- Analytics -------------------------------------------------------------------------
