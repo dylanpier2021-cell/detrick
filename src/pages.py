@@ -378,7 +378,7 @@ def contact():
                 "city3", hero_alt("city3"), crumbs=crumbs)
     body += f'''<section class="section"><div class="wrap split">
 <div data-reveal>{head("Get in touch", "Diedrich Epoxy Flooring")}
-{facts([("Phone", f'<a href="{TEL}"><strong>{S.PHONE}</strong></a>'), ("Alternate", f'<a href="tel:+1{S.ALT_PHONE.translate(str.maketrans("", "", "() -"))}">{S.ALT_PHONE}</a>'),
+{facts([("Phone", f'<a href="{TEL}"><strong>{S.PHONE}</strong></a>'),
         ("Email", f'<a href="mailto:{S.EMAIL}">{S.EMAIL}</a>'), ("Based in", f"{S.CITY}, {S.REGION} {S.ZIP}"), ("Hours", S.HOURS_TEXT),
         ("Facebook", f'<a href="{S.FACEBOOK}" rel="noopener">Diedrich Epoxy Flooring</a>')])}
 <p>The fastest way to reach us is a phone call. Estimates are free and done at your home or business.</p>
@@ -647,6 +647,7 @@ def privacy():
 <p>Last updated {__import__("lib").TODAY}. This policy covers the {S.NAME} website at {S.DOMAIN}.</p>
 <h2>What we collect</h2>
 <p>When you send our estimate form we collect your name, phone number, city, the kind of floor and its size, and whether you agreed to text messages. We also note the page you sent it from and, if you came from an ad or link, the tracking tags in that link (for example utm_source or gclid).</p>
+<p>If you use the chat box on the site, the name, phone number and messages you type come to us through LeadConnector (GoHighLevel), the tool we use to answer chats and texts.</p>
 <p>Like most websites, we may use Google Analytics and the Meta Pixel to understand how people use the site and to measure our advertising. These tools use cookies. You can block them in your browser settings.</p>
 <h2>How we use it</h2>
 <p>We use your information to contact you about your estimate, schedule and do the work, and follow up afterward. We don't sell your information.</p>

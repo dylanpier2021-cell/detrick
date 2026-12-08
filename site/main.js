@@ -3,7 +3,7 @@
    2. Scroll reveal (IntersectionObserver; skipped for reduced motion)
    3. Mobile action bar hides while the quote form is on screen
    4. Quote form: validation, ad-click attribution, POST, redirect to /thank-you
-   5. Analytics: loaded after first interaction (keeps PageSpeed clean)
+   5. Analytics + GoHighLevel chat: loaded after first interaction (keeps PageSpeed clean)
    6. Thank-you page: fires the "Lead" conversion once per submission
    7. Gallery lightbox */
 (function () {
@@ -199,12 +199,52 @@
       if (window.fbq) window.fbq("track", "Lead", { content_category: info.project });
       try { sessionStorage.removeItem("de_lead"); } catch (e) { /* ignore */ }
     });
-  } else if (GA4 || PIXEL) {
+  }
+
+  /* GoHighLevel chat widget: same idea, loads on first interaction */
+  var CHAT = body.getAttribute("data-chat") || "";
+  var chatLoaded = false;
+  function loadChat() {
+    if (!CHAT || chatLoaded) return;
+    chatLoaded = true;
+    body.classList.add("has-chat");
+    var c = doc.createElement("script");
+    c.async = true;
+    c.src = "https://widgets.leadconnectorhq.com/loader.js";
+    c.setAttribute("data-resources-url", "https://widgets.leadconnectorhq.com/chat-widget/loader.js");
+    c.setAttribute("data-widget-id", CHAT);
+    body.appendChild(c);
+    liftChat();
+  }
+
+  // On phones the chat bubble would sit on top of the Call / Free Estimate bar. The widget
+  // draws inside its own shadow DOM, so page CSS can't reach it: add a style there once it
+  // appears. If GoHighLevel renames these classes, the bubble just falls back to its default spot.
+  function liftChat() {
+    var tries = 0;
+    var timer = setInterval(function () {
+      var host = doc.querySelector("chat-widget");
+      var root = host && host.shadowRoot;
+      if (root && root.querySelector(".lc_text-widget--bubble")) {
+        clearInterval(timer);
+        var st = doc.createElement("style");
+        st.textContent = "@media (max-width: 959px) { .lc_text-widget, .lc_text-widget--bubble " +
+          "{ bottom: calc(86px + env(safe-area-inset-bottom)) !important; } }";
+        root.appendChild(st);
+      } else if (++tries > 60) {
+        clearInterval(timer);
+      }
+    }, 500);
+  }
+
+  var KICK_EVENTS = ["scroll", "pointerdown", "keydown", "touchstart", "mousemove"];
+  if ((!isThanks && (GA4 || PIXEL)) || CHAT) {
     var kick = function () {
-      ["scroll", "pointerdown", "keydown", "touchstart"].forEach(function (ev) { window.removeEventListener(ev, kick); });
-      loadTags();
+      KICK_EVENTS.forEach(function (ev) { window.removeEventListener(ev, kick); });
+      if (!isThanks) loadTags();
+      loadChat();
     };
-    ["scroll", "pointerdown", "keydown", "touchstart"].forEach(function (ev) { window.addEventListener(ev, kick, { passive: true, once: true }); });
+    KICK_EVENTS.forEach(function (ev) { window.addEventListener(ev, kick, { passive: true, once: true }); });
   }
 
   /* 7. Gallery lightbox ---------------------------------------------- */

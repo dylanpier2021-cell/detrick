@@ -483,7 +483,7 @@ def render(pg):
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>
 </head>
-<body data-page="{pg["page_id"]}" data-ga4="{S.GA4_ID}" data-pixel="{S.META_PIXEL_ID}">
+<body data-page="{pg["page_id"]}" data-ga4="{S.GA4_ID}" data-pixel="{S.META_PIXEL_ID}" data-chat="{S.CHAT_WIDGET_ID}">
 {header(pg["path"], pg["has_form"])}
 <main id="main">
 {pg["body"]}

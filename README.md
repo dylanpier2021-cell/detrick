@@ -53,7 +53,7 @@ stored as `garage-floor-coating.html`, so the host has to serve clean URLs:
 
 - **Netlify:** works as is. `netlify.toml` publishes `site/` and sends the bare domain to `www`.
 - **Cloudflare Pages:** build command empty, output directory `site`. Clean URLs and `_headers` work out of the box.
-- **Vercel:** set the root directory to `site` and add `{"cleanUrls": true, "trailingSlash": false}` as `vercel.json`.
+- **Vercel:** works as is. `vercel.json` (repo root) serves `site/` with clean URLs and cache headers. Add both `www.diedrichepoxy.com` and `diedrichepoxy.com` to the project and set the bare domain to redirect to `www`.
 
 `site/_headers` sets long cache lifetimes for CSS, JS, fonts and photos (Netlify and Cloudflare read it).
 Turn on Brotli/gzip if the host doesn't by default.
@@ -61,12 +61,18 @@ Turn on Brotli/gzip if the host doesn't by default.
 ## Before launch
 
 1. **Form endpoint.** Set `FORM_ENDPOINT` in `src/biz.py` and rebuild. Until then the form tells people to
-   call. Any webhook works (a GoHighLevel inbound webhook, Zapier, Make). The form sends `name, phone, city,
-   project, size, sms_consent, page, submitted_at` plus `utm_*`, `gclid`, `fbclid`, `msclkid`, `landing`,
-   `referrer`. If the webhook doesn't send CORS headers, set `FORM_ENCODING = "no-cors"`. Send a real test
-   lead after launch either way.
-2. **Phone number.** `(815) 200-1290` is the main number on the old Hibu site. If it's a Hibu call-tracking
-   line it will stop working when Hibu is cancelled. Swap in the owner's number in `biz.py` before cutting over.
+   call. In GoHighLevel (Diedrich Epoxy Flooring sub-account): Automation > Create Workflow > Start from scratch >
+   trigger **Inbound Webhook** > copy the URL. Paste it into `FORM_ENDPOINT`, rebuild, deploy and send one test lead
+   so GHL can see the fields. Then add **Create/Update Contact** (map `name`, `phone`, `city`), add a tag such as
+   `website-lead`, and notify the owner. The form sends `name, phone, city, project, size, sms_consent, page,
+   submitted_at` plus `utm_*`, `gclid`, `fbclid`, `msclkid`, `landing`, `referrer`. If the test lead doesn't arrive,
+   set `FORM_ENCODING = "no-cors"` and try again.
+2. **Phone number.** The site uses `(815) 988-2389`, the owner's number on the GoHighLevel sub-account and the
+   "alternate" on the old site. The old site's main line, `(815) 200-1290`, looks like a Hibu tracking number and
+   was dropped. Confirm with the owner and make sure Google Business Profile shows the same number.
+2b. **Chat widget.** `CHAT_WIDGET_ID` in `biz.py` loads the GoHighLevel chat on first scroll / tap / mouse move.
+   In GHL (Sites > Chat Widget), swap the default stock avatar for the owner's photo or the logo, and set the
+   bubble color to the brand blue `#384ea1`.
 3. **Tracking.** Add the GA4 ID. Confirm the Meta Pixel ID belongs to the client's own ad account.
    The thank-you page fires `lead` (dataLayer), `generate_lead` (GA4) and `Lead` (Meta) once per submission.
 4. **Facts to confirm with the owner:** price range, walk-on / drive-on times, warranty wording, the four offers,

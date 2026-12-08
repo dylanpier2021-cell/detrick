@@ -9,12 +9,12 @@ DOMAIN = "https://www.diedrichepoxy.com"
 NAME = "Diedrich Epoxy Flooring"
 SHORT = "Diedrich Epoxy"
 
-# CONFIRM: (815) 200-1290 is the "Main Phone" on the old Hibu site and in its schema.
-# Hibu sites usually show a Hibu call-tracking number as the main line. If the client is
-# leaving Hibu, switch this to a number they own (and match it on Google Business Profile).
-PHONE = "(815) 200-1290"
-PHONE_E164 = "+18152001290"
-ALT_PHONE = "(815) 988-2389"          # "Alternate Phone" on the old site
+# (815) 988-2389 is the owner's number on the GoHighLevel sub-account (Brian Diedrich) and the
+# "Alternate Phone" on the old Hibu site. The old site's main line, (815) 200-1290, looks like a
+# Hibu call-tracking number that will stop working when Hibu is cancelled, so it isn't used.
+# CONFIRM with Brian, and make sure Google Business Profile shows the same number.
+PHONE = "(815) 988-2389"
+PHONE_E164 = "+18159882389"
 EMAIL = "diedrichconcreteinc@outlook.com"
 
 STREET = "1111 Taylor St"             # from the old site's schema; not shown on the page
@@ -51,6 +51,10 @@ GA4_ID = ""                           # e.g. "G-XXXXXXXXXX"; empty = not loaded
 # CONFIRM: this Meta Pixel ID is on the old site. Make sure it belongs to the client's own
 # ad account (not Hibu's) before keeping it. Empty string = pixel not loaded.
 META_PIXEL_ID = "1433268207427924"
+# GoHighLevel (LeadConnector) chat widget, from the sub-account's Sites > Chat Widget embed code.
+# Loaded on the visitor's first scroll, tap or mouse move so it doesn't slow the first paint.
+# Empty string = no chat widget.
+CHAT_WIDGET_ID = "6b179cdcc103c4765122f15e"
 
 # ---- Reviews ---------------------------------------------------------------------------
 # CONFIRM: 5.0 from 7 reviews is what HomeAdvisor/Angi show. Swap in the Google numbers

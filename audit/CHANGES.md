@@ -53,6 +53,10 @@ canonical tag on every page.
 in Google Analytics and Meta (once, so it's never double counted). The form also saves which ad or
 search brought them in.
 
+**Live chat.** Your GoHighLevel chat bubble is on every page, so chats land in the same inbox as your texts.
+It loads a moment after the page so it doesn't slow anything down, and on phones it sits above the Call / Free
+Estimate bar instead of covering it.
+
 **Scroll animations are calmer.** Sections still ease in as you scroll, but faster and subtler, with no
 bouncing. Anyone who has "reduce motion" turned on in their phone settings sees no animation at all.
 
@@ -90,8 +94,9 @@ bouncing. Anyone who has "reduce motion" turned on in their phone settings sees 
 
 ## Please confirm before launch
 
-1. **Phone number.** (815) 200-1290 is the main number on the old site. If it's a Hibu tracking line, it
-   dies when Hibu is cancelled. Which number should the site use?
+1. **Phone number.** The site now uses (815) 988-2389, your number in our system and the "alternate" on the
+   old site. The old main line, (815) 200-1290, looks like a Hibu tracking number that stops working when Hibu is
+   cancelled. Is 988-2389 the number you want customers calling? It should match your Google listing.
 2. **Price guide.** The FAQ says most 2-car garages run $2,000-$4,000. Is that right for your area?
 3. **Cure times.** Walk on in about 24 hours, park in about 72. Right for your system?
 4. **Warranty.** The site says the warranty is written on the estimate. If you have a standard warranty
