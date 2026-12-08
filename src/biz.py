@@ -45,8 +45,12 @@ GOOGLE_SITE_VERIFICATION = "xPK74KfH6YliM_my8PReeYVJhKJNwIdpliSQERp-RVU"
 # (workflow "0. Website Form - Inbound Webhook"). Accepts JSON with CORS, tested Dec 2026.
 # Previously: set this to where leads should go (GoHighLevel inbound webhook,
 # Formspree, Zapier hook, etc.). Until it's set the form tells visitors to call instead.
-FORM_ENDPOINT = "https://services.leadconnectorhq.com/hooks/cIEdwL4mQ9XSr26tGI6A/webhook-trigger/jArgroLBbc7jlD0MBBlN"
+# No forms on the site (A2P: chat widget is the only opt-in). Kept for reference only.
+FORM_ENDPOINT = ""
 FORM_ENCODING = "json"                # "json", "form" (urlencoded) or "no-cors" (webhooks without CORS headers)
+
+# Legal entity behind the brand (A2P registration). CONFIRM against the CP-575.
+LEGAL_NAME = "Diedrich Concrete Inc"
 
 # ---- Analytics -------------------------------------------------------------------------
 GA4_ID = ""                           # e.g. "G-XXXXXXXXXX"; empty = not loaded

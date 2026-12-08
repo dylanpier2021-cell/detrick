@@ -244,13 +244,30 @@ def main():
         if len(near) < 3:
             errors.append(f"{path}: only {len(near)} nearby city links")
         if "quote" not in p.ids:
-            errors.append(f"{path}: no quote form")
+            errors.append(f"{path}: no estimate card")
     for svc in ("/garage-floor-coating", "/basement-floor-coating", "/flake-epoxy-flooring", "/patio-and-porch-coating",
                 "/commercial-epoxy-flooring", "/epoxy-floor-coating", "/industrial-epoxy-flooring"):
         links = set(pages[svc].hrefs)
         miss = [c for c in cities if f"/concrete-coating-{c}-il" not in links]
         if miss:
             errors.append(f"{svc}: service-area block missing {miss}")
+
+    # A2P 10DLC: no forms anywhere; every page links Privacy Policy + Terms and carries the SMS disclosure
+    import glob
+    for f in glob.glob(os.path.join(SITE, "**", "*.html"), recursive=True):
+        html_txt = open(f, encoding="utf-8").read()
+        rel = os.path.relpath(f, SITE)
+        if "<form" in html_txt or "<input" in html_txt:
+            errors.append(f"{rel}: has a form or input (A2P: chat widget must be the only opt-in)")
+        for need in ('href="/privacy-policy"', 'href="/terms-and-conditions"', "Reply STOP to opt out", "HELP for help",
+                     "Message frequency varies", "Message and data rates may apply"):
+            if need not in html_txt:
+                errors.append(f"{rel}: missing {need!r}")
+    for need_page in ("privacy-policy.html", "terms-and-conditions.html"):
+        if not os.path.exists(os.path.join(SITE, need_page)):
+            errors.append(f"missing {need_page}")
+    if "will not be shared with any third parties" not in open(os.path.join(SITE, "privacy-policy.html")).read():
+        errors.append("privacy policy missing the no-sharing clause")
 
     robots = open(os.path.join(SITE, "robots.txt")).read()
     if "Allow: /" not in robots or f"Sitemap: {S.DOMAIN}/sitemap.xml" not in robots:

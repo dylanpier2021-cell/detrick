@@ -71,7 +71,7 @@ Turn on Brotli/gzip if the host doesn't by default.
    In GHL (Sites > Chat Widget), swap the default stock avatar for the owner's photo or the logo, and set the
    bubble color to the brand blue `#384ea1`.
 3. **Tracking.** Add the GA4 ID. Confirm the Meta Pixel ID belongs to the client's own ad account.
-   The thank-you page fires `lead` (dataLayer), `generate_lead` (GA4) and `Lead` (Meta) once per submission.
+   No forms on the site (A2P 10DLC): the GoHighLevel chat widget is the only lead capture and SMS opt-in. Opening the chat fires `Contact` (Meta) and `chat_open` (GA4); count leads in GHL.
 4. **Facts to confirm with the owner:** price range, walk-on / drive-on times, warranty wording, the four offers,
    review count and rating, hours. All in `biz.py`.
 5. **Reviews.** Paste 2-3 real reviews (word for word, with first name and town) into `REVIEWS` in `biz.py`.

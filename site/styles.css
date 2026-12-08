@@ -157,6 +157,13 @@ fieldset.field { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
 .consent { display: flex; gap: 10px; align-items: flex-start; font-size: .76rem; line-height: 1.45; color: var(--muted); margin: 4px 0 16px; }
 .consent input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
 .consent a { color: inherit; }
+.chatcard__list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; font-size: .95rem; }
+.chatcard__list li { position: relative; padding-left: 24px; }
+.chatcard__list li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 12px; height: 7px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+.chatcard__fine { margin: 12px 0 0; font-size: .74rem; line-height: 1.45; color: var(--muted); text-align: center; }
+.chatcard__fine a { color: inherit; }
+.footer__sms { margin: 28px 0 0; font-size: .78rem; line-height: 1.5; opacity: .75; max-width: 900px; }
+.footer__sms a { color: inherit; }
 .quote__after { margin: 12px 0 0; font-size: .88rem; color: var(--muted); text-align: center; }
 .quote__after a { color: var(--ink); font-weight: 600; }
 .form-error { display: none; margin: 0 0 12px; padding: 10px 12px; border-radius: var(--radius); background: #fdecea; color: #8a1c14; font-size: .9rem; }

@@ -1,10 +1,10 @@
 /* Diedrich Epoxy Flooring — main.js (vanilla, loaded with defer)
    1. Header: mobile menu, services dropdown, scrolled shadow
    2. Scroll reveal (IntersectionObserver; skipped for reduced motion)
-   3. Mobile action bar hides while the quote form is on screen
-   4. Quote form: validation, ad-click attribution, POST, redirect to /thank-you
+   3. Mobile action bar hides while the estimate card is on screen
+   4. (No forms: the GoHighLevel chat widget is the only lead capture / SMS opt-in)
    5. Analytics + GoHighLevel chat: loaded after first interaction (keeps PageSpeed clean)
-   6. Thank-you page: fires the "Lead" conversion once per submission
+   6. Estimate buttons open the chat
    7. Gallery lightbox */
 (function () {
   "use strict";
@@ -69,101 +69,12 @@
     }, { threshold: 0.25 }).observe(quoteBox);
   }
 
-  /* 4. Quote form ------------------------------------------------------ */
-  // Remember where the visitor came from (ads, Google Business Profile, etc.) for the lead record.
-  var ATTR_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid", "msclkid"];
-  try {
-    var qs = new URLSearchParams(location.search);
-    ATTR_KEYS.forEach(function (k) { if (qs.get(k)) sessionStorage.setItem("de_" + k, qs.get(k)); });
-    if (!sessionStorage.getItem("de_landing")) sessionStorage.setItem("de_landing", location.pathname);
-    if (!sessionStorage.getItem("de_referrer") && doc.referrer) sessionStorage.setItem("de_referrer", doc.referrer);
-  } catch (e) { /* storage blocked: attribution is optional */ }
-
-  function digits(v) { return (v || "").replace(/\D/g, ""); }
-
-  doc.querySelectorAll("form.quote").forEach(function (form) {
-    var errBox = form.querySelector(".form-error");
-    var btn = form.querySelector('button[type="submit"]');
-    var phoneInput = form.querySelector('input[name="phone"]');
-
-    if (phoneInput) {
-      phoneInput.addEventListener("input", function () {
-        var d = digits(phoneInput.value).replace(/^1/, "").slice(0, 10);
-        if (d.length > 6) phoneInput.value = "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6);
-        else if (d.length > 3) phoneInput.value = "(" + d.slice(0, 3) + ") " + d.slice(3);
-        else phoneInput.value = d;
-      });
-    }
-
-    function showError(msg, field) {
-      errBox.textContent = msg;
-      errBox.classList.add("is-on");
-      if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); }
-    }
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      errBox.classList.remove("is-on");
-      form.querySelectorAll("[aria-invalid]").forEach(function (f) { f.removeAttribute("aria-invalid"); });
-
-      var data = new FormData(form);
-      if (data.get("company")) return; // honeypot: bots fill hidden fields
-      var name = (data.get("name") || "").trim();
-      var phone = digits(data.get("phone")).replace(/^1/, "");
-      var city = (data.get("city") || "").trim();
-      if (!name) return showError("Please add your name.", form.elements.name);
-      if (phone.length !== 10) return showError("Please enter a 10-digit phone number so we can call you back.", form.elements.phone);
-      if (!city) return showError("Which town is the floor in?", form.elements.city);
-      if (!data.get("project")) return showError("Pick garage, basement or other.", form.querySelector('input[name="project"]'));
-
-      var payload = {
-        name: name,
-        phone: phone,
-        city: city,
-        project: data.get("project"),
-        size: data.get("size") || "Not sure",
-        sms_consent: data.get("sms_consent") ? "yes" : "no",
-        page: location.pathname,
-        submitted_at: new Date().toISOString()
-      };
-      try {
-        ATTR_KEYS.concat(["landing", "referrer"]).forEach(function (k) {
-          var v = sessionStorage.getItem("de_" + k); if (v) payload[k] = v;
-        });
-      } catch (err) { /* ignore */ }
-
-      var endpoint = form.getAttribute("data-endpoint") || "";
-      if (!endpoint || endpoint.indexOf("REPLACE_") === 0) {
-        return showError("Online estimates aren't connected yet. Please call " + form.getAttribute("data-phone") + " and we'll set up a time.");
-      }
-
-      btn.disabled = true;
-      var label = btn.textContent;
-      btn.textContent = "Sending…";
-      // json: JSON body, needs CORS on the endpoint. form: urlencoded, needs CORS.
-      // no-cors: urlencoded "simple" POST for webhooks that send no CORS headers
-      // (the response can't be read, so a sent request counts as success).
-      var enc = form.getAttribute("data-encoding") || "json";
-      var opts = enc === "json"
-        ? { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) }
-        : { method: "POST", body: new URLSearchParams(payload) };
-      if (enc === "no-cors") opts.mode = "no-cors";
-      fetch(endpoint, opts).then(function (res) {
-        if (enc !== "no-cors" && !res.ok) throw new Error("HTTP " + res.status);
-        try { sessionStorage.setItem("de_lead", JSON.stringify({ project: payload.project, size: payload.size, city: payload.city })); } catch (err) { /* ignore */ }
-        location.href = "/thank-you";
-      }).catch(function () {
-        btn.disabled = false;
-        btn.textContent = label;
-        showError("That didn't go through. Please try again, or call " + form.getAttribute("data-phone") + ".");
-      });
-    });
-  });
+  /* 4. No forms on this site. The GoHighLevel chat widget is the only way to send contact
+        details or opt in to texts (A2P 10DLC). Estimate buttons open the chat (see below). */
 
   /* 5. Analytics (only if IDs are set on <body>) ------------------------ */
   var GA4 = body.getAttribute("data-ga4") || "";
   var PIXEL = body.getAttribute("data-pixel") || "";
-  var isThanks = body.getAttribute("data-page") === "thank-you";
   var tagsLoaded = false;
 
   function loadTags(cb) {
@@ -185,20 +96,6 @@
       window.fbq("track", "PageView");
     }
     if (cb) cb();
-  }
-
-  if (isThanks) {
-    /* 6. Lead conversion: fire once, only after a real submission */
-    var lead = null;
-    try { lead = sessionStorage.getItem("de_lead"); } catch (e) { /* ignore */ }
-    loadTags(function () {
-      if (!lead) return;
-      var info = {}; try { info = JSON.parse(lead); } catch (e) { /* ignore */ }
-      window.dataLayer.push({ event: "lead", lead_project: info.project, lead_size: info.size, lead_city: info.city });
-      if (window.gtag) window.gtag("event", "generate_lead", { project: info.project, size: info.size, city: info.city });
-      if (window.fbq) window.fbq("track", "Lead", { content_category: info.project });
-      try { sessionStorage.removeItem("de_lead"); } catch (e) { /* ignore */ }
-    });
   }
 
   /* GoHighLevel chat widget: same idea, loads on first interaction */
@@ -238,14 +135,40 @@
   }
 
   var KICK_EVENTS = ["scroll", "pointerdown", "keydown", "touchstart", "mousemove"];
-  if ((!isThanks && (GA4 || PIXEL)) || CHAT) {
+  if (GA4 || PIXEL || CHAT) {
     var kick = function () {
       KICK_EVENTS.forEach(function (ev) { window.removeEventListener(ev, kick); });
-      if (!isThanks) loadTags();
+      loadTags();
       loadChat();
     };
     KICK_EVENTS.forEach(function (ev) { window.addEventListener(ev, kick, { passive: true, once: true }); });
   }
+
+  /* 6. Estimate buttons open the chat ---------------------------------- */
+  // Any [data-chat-open] element, and every button-styled link to #quote or /request-quote.
+  // If the widget can't load (blocked, offline), the link still goes to the estimate card,
+  // which has the phone number.
+  function openChat() {
+    loadTags();
+    loadChat();
+    var tries = 0;
+    (function attempt() {
+      var lc = window.leadConnector && window.leadConnector.chatWidget;
+      if (lc && typeof lc.openWidget === "function") {
+        lc.openWidget();
+        if (window.fbq) window.fbq("track", "Contact", { content_name: "chat_open" });
+        if (window.gtag) window.gtag("event", "chat_open", { page: location.pathname });
+        return;
+      }
+      if (++tries < 40) setTimeout(attempt, 150);
+    })();
+  }
+  doc.addEventListener("click", function (e) {
+    var el = e.target.closest && e.target.closest('[data-chat-open], a.btn[href="#quote"], a.btn[href="/request-quote"]');
+    if (!el || !CHAT) return;
+    e.preventDefault();
+    openChat();
+  });
 
   /* 7. Gallery lightbox ---------------------------------------------- */
   var box = doc.getElementById("lightbox");
