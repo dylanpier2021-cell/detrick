@@ -244,7 +244,7 @@ def main():
         if len(near) < 3:
             errors.append(f"{path}: only {len(near)} nearby city links")
         if "quote" not in p.ids:
-            errors.append(f"{path}: no estimate card")
+            errors.append(f"{path}: no quote form")
     for svc in ("/garage-floor-coating", "/basement-floor-coating", "/flake-epoxy-flooring", "/patio-and-porch-coating",
                 "/commercial-epoxy-flooring", "/epoxy-floor-coating", "/industrial-epoxy-flooring"):
         links = set(pages[svc].hrefs)
@@ -257,8 +257,12 @@ def main():
     for f in glob.glob(os.path.join(SITE, "**", "*.html"), recursive=True):
         html_txt = open(f, encoding="utf-8").read()
         rel = os.path.relpath(f, SITE)
-        if "<form" in html_txt or "<input" in html_txt:
-            errors.append(f"{rel}: has a form or input (A2P: chat widget must be the only opt-in)")
+        if '<form class="quote"' in html_txt:
+            for need in ('name="sms_consent"', 'name="marketing_consent"', "reply STOP to unsubscribe", "Text HELP to"):
+                if need not in html_txt:
+                    errors.append(f"{rel}: form missing {need!r}")
+            if re.search(r'name="(sms|marketing)_consent"[^>]*checked', html_txt):
+                errors.append(f"{rel}: consent box pre-checked")
         for need in ('href="/privacy-policy"', 'href="/terms-and-conditions"', "Reply STOP to opt out", "HELP for help",
                      "Message frequency varies", "Message and data rates may apply"):
             if need not in html_txt:

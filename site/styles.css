@@ -144,7 +144,7 @@ strong { font-weight: 600; }
 .quote__sub { font-size: .92rem; color: var(--muted); margin-bottom: 16px; }
 .field { margin-bottom: 14px; }
 .field > label, .field legend { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 6px; padding: 0; }
-.field input[type="text"], .field input[type="tel"] { width: 100%; height: 48px; padding: 0 14px; border: 1px solid #c9cbcf; border-radius: var(--radius); font: inherit; font-size: 1rem; color: var(--ink); background: #fff; }
+.field input[type="text"], .field input[type="tel"], .field input[type="email"] { width: 100%; height: 48px; padding: 0 14px; border: 1px solid #c9cbcf; border-radius: var(--radius); font: inherit; font-size: 1rem; color: var(--ink); background: #fff; }
 .field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,78,161,.18); }
 .field input[aria-invalid="true"] { border-color: #b3261e; }
 fieldset.field { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
@@ -164,6 +164,9 @@ fieldset.field { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
 .chatcard__fine a { color: inherit; }
 .footer__sms { margin: 28px 0 0; font-size: .78rem; line-height: 1.5; opacity: .75; max-width: 900px; }
 .footer__sms a { color: inherit; }
+.quote__links { margin: 12px 0 0; font-size: .85rem; text-align: center; color: var(--muted); }
+.quote__links a { color: #1a5fd0; }
+.quote .field label span { color: #b3261e; }
 .quote__after { margin: 12px 0 0; font-size: .88rem; color: var(--muted); text-align: center; }
 .quote__after a { color: var(--ink); font-weight: 600; }
 .form-error { display: none; margin: 0 0 12px; padding: 10px 12px; border-radius: var(--radius); background: #fdecea; color: #8a1c14; font-size: .9rem; }

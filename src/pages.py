@@ -374,7 +374,7 @@ def about():
 def contact():
     path = "/contact"
     crumbs = [("Home", "/"), ("Contact", None)]
-    body = hero(kept(path, "h1"), "Call, email or chat with us. We'll set up a free estimate at your place.",
+    body = hero(kept(path, "h1"), "Call, email or send the form. We'll set up a free estimate at your place.",
                 "city3", hero_alt("city3"), crumbs=crumbs)
     body += f'''<section class="section"><div class="wrap split">
 <div data-reveal>{head("Get in touch", "Diedrich Epoxy Flooring")}
@@ -387,20 +387,20 @@ def contact():
 </div></section>'''
     body += areas_section() + cta_band()
     page(path, kept(path, "title"),
-         f"Contact Diedrich Epoxy Flooring in Pecatonica, IL. Call {S.PHONE} or chat with us for a free in-home estimate. Open 7 days.",
+         f"Contact Diedrich Epoxy Flooring in Pecatonica, IL. Call {S.PHONE} or send the form for a free in-home estimate. Open 7 days.",
          kept(path, "h1"), body, page_id="contact", hero="city3", crumbs=crumbs, priority="0.5")
 
 def request_quote():
     path = "/request-quote"
     crumbs = [("Home", "/"), ("Request a Quote", None)]
-    body = hero(kept(path, "h1"), "Start a chat and tell us about your floor. We'll set up a free in-home estimate and give you a written price.",
+    body = hero(kept(path, "h1"), "Tell us about your floor. We'll call to set up a free in-home estimate and give you a written price.",
                 "city4", hero_alt("city4"), crumbs=crumbs)
     next_steps = [("We call you back", "Usually the same day, to ask a couple of questions and set a time."),
                   ("We look at the floor", "We measure, check the slab and bring flake samples. Takes about 30 minutes."),
                   ("You get a written price", "No pressure. If you book, most floors are done in a day.")]
     lis = "".join(f'<li data-reveal style="--i:{i}"><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(next_steps))
     body += f'''<section class="section section--stone"><div class="wrap">
-{head("Diedrich Epoxy Flooring", "What happens after you reach out")}
+{head("Diedrich Epoxy Flooring", "What happens after you send it")}
 <ol class="steps">{lis}</ol>
 {cta_row()}</div></section>'''
     body += offers_section(bg="")
@@ -627,6 +627,19 @@ def stub(path, why):
     page(path, kept(path, "title"), "Diedrich Epoxy Flooring, Pecatonica, IL. This page has moved. See our garage, basement and porch floor coating pages.",
          "This page has moved", body, page_id="moved", hero="city2", has_form=False, robots="noindex, follow", sitemap=False, kind="stub", note=why)
 
+def thank_you():
+    body = f'''<section class="hero hero--short hero--text">{__import__("lib").hero_picture("home", hero_alt("home"))}<div class="wrap hero__inner"><div class="hero__copy">
+<span class="eyebrow">Request received</span><h1>Thanks. We got your request.</h1>
+<p class="hero__lead">We'll call you from {S.PHONE} to set up a time for your free estimate. Rather not wait? Call us now.</p>
+<div class="hero__actions"><a class="btn btn--primary" href="{TEL}">{ICON["phone"]}Call {S.PHONE}</a><a class="btn btn--ghost" href="/gallery">Browse the gallery</a></div></div></div></section>
+<section class="section"><div class="wrap">{head("What happens next", "Here's what to expect")}
+<ol class="steps"><li><h3>We call you back</h3><p>Usually the same day, to ask a couple of questions and set a time.</p></li>
+<li><h3>We look at the floor</h3><p>We measure, check the slab and bring flake samples so you can pick a color.</p></li>
+<li><h3>You get a written price</h3><p>No pressure. If you book, most floors are done in a day.</p></li></ol></div></section>'''
+    page("/thank-you", "Thank You | Diedrich Epoxy Flooring", "Thanks for contacting Diedrich Epoxy Flooring. We'll call you to set up your free estimate.",
+         "Thanks. We got your request.", body, page_id="thank-you", hero="home", has_form=False, robots="noindex, follow",
+         sitemap=False, kind="new", note="Shown after the form is sent. Fires the Lead conversion once per submission.")
+
 def _legal_hero(img, h1, lead):
     return (f'<section class="hero hero--short hero--text">{__import__("lib").hero_picture(img, hero_alt(img))}<div class="wrap hero__inner"><div class="hero__copy">'
             f'<h1>{h1}</h1><p class="hero__lead">{lead}</p></div></div></section>')
@@ -636,13 +649,13 @@ def privacy():
 <section class="section"><div class="wrap prose">
 <p>Last updated {__import__("lib").TODAY}. This policy covers the {S.NAME} website at {S.DOMAIN} and our text messaging program. {S.NAME} is the brand name used by {S.LEGAL_NAME}.</p>
 <h2>What we collect</h2>
-<p>This site has no forms. The only way to send us your details online is the chat box in the corner of each page. When you use it, we collect what you type: usually your name, phone number, email, town, the floor you want coated, and your messages. Chats are delivered to us through LeadConnector (GoHighLevel), the software we use to answer chats, calls and texts.</p>
+<p>When you send our estimate form we collect your first and last name, email, phone number (optional), and whether you checked either consent box. We also note the page you sent it from and, if you came from an ad or link, the tracking tags in that link (for example utm_source or gclid). If you use the chat box, we collect what you type there. Forms and chats are delivered to us through LeadConnector (GoHighLevel), the software we use to answer chats, calls and texts.</p>
 <p>If you call or email us, we keep your phone number or email and what you tell us about the job.</p>
 <p>Like most websites, we may use Google Analytics and the Meta Pixel to understand how people use the site and to measure our advertising. These tools use cookies. You can block them in your browser settings.</p>
 <h2>How we use it</h2>
 <p>We use your information to answer your questions, set up and give your free estimate, schedule and do the work, and follow up afterward.</p>
 <h2>Text messaging (SMS)</h2>
-<p>If you give us your phone number in the website chat and agree to receive texts, {S.NAME} may text you about your estimate, appointment and project, including appointment reminders and follow-ups. Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time, or HELP for help. Consent to receive texts is not a condition of purchase. Full program terms are in our <a href="/terms-and-conditions">Terms &amp; Conditions</a>.</p>
+<p>If you check the SMS consent box on our estimate form, {S.NAME} may text you about your estimate, appointment and project, including appointment reminders and follow-ups. Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time, or HELP for help. Consent to receive texts is not a condition of purchase. Marketing messages are sent only if you check the separate marketing box. Full program terms are in our <a href="/terms-and-conditions">Terms &amp; Conditions</a>.</p>
 <h2>We don't share your mobile information</h2>
 <p><strong>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes.</strong> We do not sell, rent or share your phone number or text-messaging opt-in data and consent with anyone for their marketing or promotional purposes. All of the sharing described in this policy excludes text-messaging originator opt-in data and consent; this information will not be shared with any third parties.</p>
 <p>We share information only with service providers that help us run the business (such as our messaging and phone provider), and only so they can provide that service to us. We may also disclose information if the law requires it.</p>
@@ -660,10 +673,10 @@ def terms():
     body = _legal_hero("city2", "Terms &amp; Conditions", "The terms for using this website and our text messaging program.") + f"""
 <section class="section"><div class="wrap prose">
 <p>Last updated {__import__("lib").TODAY}. These terms cover the {S.NAME} website at {S.DOMAIN} and the {S.NAME} text messaging program. {S.NAME} is the brand name used by {S.LEGAL_NAME}.</p>
-<h2>SMS program terms</h2>
+<h2 id="sms">SMS program terms</h2>
 <p><strong>Program name:</strong> {S.NAME} Customer Texts.</p>
 <p><strong>What you'll get:</strong> texts about your estimate request, appointment scheduling, appointment reminders, "on our way" notices, quotes and follow-ups on your project.</p>
-<p><strong>How you opt in:</strong> by entering your phone number in the chat on our website and agreeing to receive texts from {S.NAME}. Consent is not a condition of purchase.</p>
+<p><strong>How you opt in:</strong> by checking the box \u201cI Consent to Receive SMS Notifications, Alerts from {S.NAME}\u201d on our estimate form. Marketing messages are a separate, optional box. Both boxes start unchecked, and consent is not a condition of purchase.</p>
 <p><strong>Message frequency varies.</strong> It depends on your project, and is usually a few messages around an estimate or appointment.</p>
 <p><strong>Message and data rates may apply.</strong> Check your mobile plan for details.</p>
 <p><strong>Opt out:</strong> reply STOP to any message to stop receiving texts. You'll get one message confirming you've been unsubscribed, and then no more texts unless you opt in again.</p>
@@ -708,4 +721,4 @@ def build_pages():
     stub("/add-and-edit-blog-posts", "Duda site-builder help page left over from the old template. Kept live, noindex. Recommend a 301 to the home page.")
     stub("/manage-post-settings", "Duda site-builder help page left over from the old template. Kept live, noindex. Recommend a 301 to the home page.")
     stub("/hibu-video-splash", "Hibu's video pop-up page. It was already noindex and not in the old sitemap. The video is produced and hosted by Hibu, so it isn't carried over.")
-    privacy(); terms(); not_found()
+    thank_you(); privacy(); terms(); not_found()

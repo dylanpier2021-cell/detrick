@@ -204,16 +204,24 @@ def sms_links():
     return '<a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-and-conditions">Terms &amp; Conditions</a>'
 
 def quote_form(city=""):
-    """Estimate card. There is no form on the site: the GoHighLevel chat widget is the only
-    way to send contact details and the only place visitors opt in to texts (A2P 10DLC)."""
-    return f'''<div class="quote chatcard" id="quote">
+    """Estimate form laid out to the A2P 10DLC template: phone optional, email required, two
+    separate optional unchecked consent boxes (SMS notifications, marketing), policy links."""
+    endpoint = S.FORM_ENDPOINT
+    action = endpoint if endpoint and not endpoint.startswith("REPLACE_") else "/request-quote"
+    return f'''<form class="quote" id="quote" action="{esc(action)}" method="post" data-endpoint="{esc(endpoint)}" data-encoding="{S.FORM_ENCODING}" data-phone="{S.PHONE}" data-city="{esc(city)}" novalidate>
 <h2 class="quote__title">Get your free estimate</h2>
-<p class="quote__sub">Start a chat and tell us about your floor. We'll set up a time to come look at it. Free, no obligation.</p>
-<ul class="chatcard__list"><li>Garage, basement, porch or shop floor</li><li>Written price at your place</li><li>Most floors done in one day</li></ul>
-<button class="btn btn--primary btn--block" type="button" data-chat-open>Chat with us now</button>
-<p class="quote__after">Rather talk? Call <a href="{TEL}">{S.PHONE}</a></p>
-<p class="chatcard__fine">Texting is optional. You'll see our text-message terms in the chat before you share a phone number. See our {sms_links()}.</p>
-</div>'''
+<p class="quote__sub">We'll reach out to set up a time to look at your floor. Free, no obligation.</p>
+<p class="form-error" role="alert"></p>
+<div class="field"><label for="q-first">First Name</label><input id="q-first" name="first_name" type="text" autocomplete="given-name" placeholder="First Name"></div>
+<div class="field"><label for="q-last">Last Name</label><input id="q-last" name="last_name" type="text" autocomplete="family-name" placeholder="Last Name"></div>
+<div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone"></div>
+<div class="field"><label for="q-email">Email <span aria-hidden="true">*</span></label><input id="q-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email" required></div>
+<div class="hp" aria-hidden="true"><label>Company <input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
+<label class="consent"><input type="checkbox" name="sms_consent" value="yes"><span>I Consent to Receive SMS Notifications, Alerts from <strong>{S.NAME}</strong>. Message frequency varies. Message &amp; data rates may apply. Text HELP to {S.PHONE} for assistance. You can reply STOP to unsubscribe at any time.</span></label>
+<label class="consent"><input type="checkbox" name="marketing_consent" value="yes"><span>By checking this box I agree to receive occasional marketing messages from {S.NAME}.</span></label>
+<button class="btn btn--primary btn--block" type="submit">Get My Free Estimate</button>
+<p class="quote__links"><a href="/privacy-policy">Privacy Policy</a> | <a href="/terms-and-conditions">Terms of Service</a></p>
+</form>'''
 
 def hero(h1, lead, hero_img, hero_alt, eyebrow=None, crumbs=None, form=True, city="", short=False, note=True):
     cr = ""
@@ -421,7 +429,7 @@ def footer(has_form):
 <div><h2>Service areas</h2><ul class="footer__areas">{areas}</ul><p style="margin-top:10px"><a href="/geo-pages">Every town we serve &rarr;</a></p></div>
 <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="/gallery">Gallery</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/contact">Contact</a></li><li><a href="/request-quote">Request a Quote</a></li><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li><li><a href="{S.FACEBOOK}" rel="noopener">Facebook</a></li></ul></div>
 </div>
-<p class="footer__sms">Text messages: by sharing your phone number in our website chat, you agree to receive text messages from {S.NAME} about your estimate, appointment and project. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. See our {sms_links()}.</p>
+<p class="footer__sms">Text messages: if you check the SMS consent box on our estimate form, you agree to receive text messages from {S.NAME} about your estimate, appointment and project. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. See our {sms_links()}.</p>
 <div class="footer__bottom"><span>&copy; {YEAR} {S.NAME}. {S.CITY}, {S.REGION}.</span><span>Free estimates &middot; Insured &middot; 15% senior, veteran &amp; first responder discount</span></div>
 </div></footer>
 <div class="actionbar"><a class="btn btn--ghost" href="{TEL}">{ICON["phone"]}Call</a><a class="btn btn--primary" href="{href}">Free Estimate</a></div>'''
