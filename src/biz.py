@@ -44,7 +44,7 @@ GOOGLE_SITE_VERIFICATION = "xPK74KfH6YliM_my8PReeYVJhKJNwIdpliSQERp-RVU"
 # LAUNCH BLOCKER: set this to where leads should go (GoHighLevel inbound webhook,
 # Formspree, Zapier hook, etc.). Until it's set the form tells visitors to call instead.
 FORM_ENDPOINT = "REPLACE_WITH_FORM_ENDPOINT"
-FORM_ENCODING = "json"                # "json" or "form" (urlencoded)
+FORM_ENCODING = "json"                # "json", "form" (urlencoded) or "no-cors" (webhooks without CORS headers)
 
 # ---- Analytics -------------------------------------------------------------------------
 GA4_ID = ""                           # e.g. "G-XXXXXXXXXX"; empty = not loaded

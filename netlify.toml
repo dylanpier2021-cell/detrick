@@ -1,0 +1,12 @@
+# The site is plain static files in site/. No build step on the host:
+# run `python3 src/build.py` locally and commit the output.
+[build]
+  publish = "site"
+  command = ""
+
+# Old site was served on www. Send the bare domain there.
+[[redirects]]
+  from = "https://diedrichepoxy.com/*"
+  to = "https://www.diedrichepoxy.com/:splat"
+  status = 301
+  force = true

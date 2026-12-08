@@ -58,21 +58,22 @@ PHOTOS = {
 # Only photos with 1536px+ originals are used as heroes so desktop crops stay sharp.
 # (photo key, vertical focus 0..1 for landscape crop)
 HEROES = {
-    "home": ("g13", 0.55),
-    "garage": ("g21", 0.5),
-    "basement": ("g6", 0.6),
-    "epoxy": ("g18", 0.5),
-    "flake": ("g19", 0.5),
-    "porch": ("g20", 0.55),
-    "commercial": ("g5", 0.5),
-    "industrial": ("g10", 0.6),
-    "about": ("g8", 0.5),
-    "city1": ("g16", 0.55),
-    "city2": ("g15", 0.5),
-    "city3": ("g3", 0.5),
-    "city4": ("g4", 0.55),
-    "city5": ("g11", 0.45),
-    "city6": ("g17", 0.55),
+    # (photo, vertical focus for the 16:9 desktop crop; phones get the whole portrait photo)
+    "home": ("g13", 0.16),
+    "garage": ("g16", 0.04),
+    "basement": ("g6", 0.28),
+    "epoxy": ("g7", 0.1),
+    "flake": ("g19", 0.3),
+    "porch": ("g20", 0.3),
+    "commercial": ("g5", 0.0),
+    "industrial": ("g10", 0.06),
+    "about": ("g8", 0.45),
+    "city1": ("g21", 0.12),
+    "city2": ("g15", 0.14),
+    "city3": ("g3", 0.0),
+    "city4": ("g4", 0.0),
+    "city5": ("g11", 1.0),
+    "city6": ("g17", 0.12),
 }
 
 PORTRAIT_WIDTHS = (400, 720, 960)

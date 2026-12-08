@@ -34,6 +34,11 @@
       i.classList.remove("is-open");
       var b = i.querySelector(".nav__toggle"); if (b) b.setAttribute("aria-expanded", "false");
     });
+    if (menuBtn && nav && nav.classList.contains("is-open")) {
+      nav.classList.remove("is-open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.focus();
+    }
   });
   var header = doc.querySelector(".header");
   if (header) {
@@ -135,13 +140,16 @@
       btn.disabled = true;
       var label = btn.textContent;
       btn.textContent = "Sending…";
-      var asJson = form.getAttribute("data-encoding") !== "form";
-      fetch(endpoint, {
-        method: "POST",
-        headers: asJson ? { "Content-Type": "application/json", "Accept": "application/json" } : { "Accept": "application/json" },
-        body: asJson ? JSON.stringify(payload) : new URLSearchParams(payload)
-      }).then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
+      // json: JSON body, needs CORS on the endpoint. form: urlencoded, needs CORS.
+      // no-cors: urlencoded "simple" POST for webhooks that send no CORS headers
+      // (the response can't be read, so a sent request counts as success).
+      var enc = form.getAttribute("data-encoding") || "json";
+      var opts = enc === "json"
+        ? { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) }
+        : { method: "POST", body: new URLSearchParams(payload) };
+      if (enc === "no-cors") opts.mode = "no-cors";
+      fetch(endpoint, opts).then(function (res) {
+        if (enc !== "no-cors" && !res.ok) throw new Error("HTTP " + res.status);
         try { sessionStorage.setItem("de_lead", JSON.stringify({ project: payload.project, size: payload.size, city: payload.city })); } catch (err) { /* ignore */ }
         location.href = "/thank-you";
       }).catch(function () {
