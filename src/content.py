@@ -7,9 +7,9 @@ STEPS = [
     ("Free estimate",
      "We come to your place, measure, look at the slab and give you a written price. You pick a flake color from real "
      "samples. No pressure and no obligation."),
-    ("Install in about a day",
+    ("Professional install",
      "We diamond-grind the concrete, fill cracks and pits, put down the base coat, broadcast flake wall to wall and seal it "
-     "with a clear topcoat. Most garages are one day."),
+     "with a clear topcoat. We give you the schedule at your estimate."),
     ("Back in your garage",
      f"Walk on it in {S.WALK_ON}. Park on it in {S.DRIVE_ON}. After that it's a hose and a squeegee, and salt stains are "
      "a thing of the past."),
@@ -50,8 +50,8 @@ WHY_HOLDS = [
 # ---------------------------------------------------------------- FAQs
 FAQ = {
     "time": ("How long does a floor take?",
-             "Most one-, two- and three-car garages are done in a single day. A slab with a lot of cracks, an old coating to "
-             "remove or moisture problems can take a second day. We'll tell you the schedule at the estimate."),
+             "It depends on the size and condition of the slab. Lots of cracks, an old coating to remove or moisture problems "
+             "add time. We'll look at your floor and give you the schedule at the estimate."),
     "cure": ("How soon can I walk and drive on it?",
              f"You can walk on it in {S.WALK_ON} and park on it in {S.DRIVE_ON}. Cold weather slows curing, so late in the "
              "fall we may ask you to give it a little longer."),

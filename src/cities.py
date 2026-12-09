@@ -14,7 +14,7 @@ CITIES = {
     "rockford-il": dict(
         name="Rockford", st="IL", county="Winnebago County", drive=25, lat=42.2711, lng=-89.0940,
         main=True, garage=None, concrete=None, hero="city1",
-        lede="Flake floors for Rockford garages, basements and porches, ground, repaired and coated by a family crew from Pecatonica, usually in one day.",
+        lede="Flake floors for Rockford garages, basements and porches, ground, repaired and coated by a family crew from Pecatonica.",
         local=("Rockford has every kind of slab we work on. The older neighborhoods on the west and south sides are full of "
                "detached one-car garages and basements poured 60 to 90 years ago, many with cracks, old paint and patched spots. "
                "The newer subdivisions on the east side, out toward Perryville Road and I-90, have attached two- and three-car "
@@ -46,13 +46,13 @@ CITIES = {
         jobs=("We do a lot of garages in Loves Park, plus basements and front stoops. It's about 30 minutes from us in Pecatonica."),
         faq=("Do you coat smaller one-car garages in Loves Park?",
              "Yes. One-car garages are some of our quickest jobs. The process is the same as a big garage: grind, repair, base "
-             "coat, full flake and a clear topcoat. It's done in a day."),
+             "coat, full flake and a clear topcoat."),
         near=["rockford-il", "machesney-park-il", "roscoe-il", "rockton-il"],
     ),
     "machesney-park-il": dict(
         name="Machesney Park", st="IL", county="Winnebago County", drive=30, lat=42.3475, lng=-89.0390,
         main=True, garage="machesney-park-il", concrete="machesney-park-il", hero="city3",
-        lede="Concrete coatings for Machesney Park garages, basements and patios, ground, repaired and flaked in about a day.",
+        lede="Concrete coatings for Machesney Park garages, basements and patios, ground, repaired and flaked by a family crew.",
         local=("Machesney Park only became a village in 1981, but most of its homes are older than that. The neighborhoods along "
                "the river and off Route 173 are full of 1950s to '70s ranches and bi-levels, many with attached garages and "
                "basements that have never been sealed. Newer homes up toward Roscoe add bigger garages with smoother slabs."),
@@ -89,18 +89,18 @@ CITIES = {
     "roscoe-il": dict(
         name="Roscoe", st="IL", county="Winnebago County", drive=35, lat=42.4134, lng=-89.0090,
         main=True, garage="roscoe-il", concrete="roscoe-il", hero="city5",
-        lede="Concrete coating for Roscoe homes: big attached garages, basements and patios, done in about a day.",
+        lede="Concrete coating for Roscoe homes: big attached garages, basements and patios.",
         local=("Roscoe grew fast in the late 1990s and 2000s, so a lot of homes here have attached two- and three-car garages "
                "and poured basements that are 15 to 25 years old. That's about when a bare garage slab starts to show it: tire "
                "marks that won't wash out, oil stains, and pitting by the door from salty slush."),
         winter=("Plenty of Roscoe drivers commute on I-90 or Route 251, and both get salted heavily all winter. That brine is the "
                 "main reason garage floors here pit early. A coated floor won't absorb it, and the flake texture keeps the surface "
                 "from getting slick when it's wet."),
-        jobs=("Three-car garages are common in Roscoe, and we can usually still finish one in a day. We also do basements and "
+        jobs=("Three-car garages are common in Roscoe, and we coat plenty of them. We also do basements and "
               "back patios. Roscoe is about 35 minutes from our home base in Pecatonica."),
         faq=("How long does a three-car garage take in Roscoe?",
-             "Most three-car garages are one long day, start to finish. A slab with a lot of cracks or an old coating to remove "
-             "can push it into a second day. Either way, we'll tell you the schedule at the estimate."),
+             "It depends on the size and shape of the slab. Lots of cracks or an old coating to remove add time. "
+             "We'll look at the floor and give you the schedule at the estimate."),
         near=["rockton-il", "machesney-park-il", "loves-park-il", "poplar-grove-il"],
     ),
     "belvidere-il": dict(
@@ -221,7 +221,7 @@ CITIES = {
     "poplar-grove-il": dict(
         name="Poplar Grove", st="IL", county="Boone County", drive=40, lat=42.3683, lng=-88.8220,
         main=True, garage="poplar-grove-il", concrete="poplar-grove-il", hero="city1",
-        lede="Garage and basement coatings for Poplar Grove and Candlewick Lake homes, done in about a day.",
+        lede="Garage and basement coatings for Poplar Grove and Candlewick Lake homes.",
         local=("Poplar Grove has grown a lot over the last 25 years. Many homes, in town and around Candlewick Lake, have attached "
                "two- and three-car garages and full basements. Those slabs are reaching the age where pitting, cracks and stains "
                "start to show."),
@@ -377,10 +377,10 @@ OLD_BLURBS = {
     "roscoe-il": (
         "Most Roscoe homes were built in the last 25 years, and their garage slabs are now old enough to show salt damage. A "
         "flake coating seals them before the pitting spreads.",
-        "In Roscoe we coat garages, basements and back patios. Three-car garages are common here and usually take one day."),
+        "In Roscoe we coat garages, basements and back patios. Three-car garages are common here."),
     "belvidere-il": (
         "From one-car garages in Belvidere's older neighborhoods to three-car garages in the newer subdivisions, we grind, "
-        "repair and flake them all. Most are done in a day.",
+        "repair and flake them all.",
         "In Belvidere we coat more than garages: basements, front stoops, back patios and shop floors all get the same ground "
         "and sealed flake system."),
     "cherry-valley-il": (
@@ -408,7 +408,7 @@ OLD_BLURBS = {
         "Around Byron we coat garages, basements and patios, plus shop floors on rural properties along the Rock River."),
     "poplar-grove-il": (
         "Poplar Grove and Candlewick Lake have a lot of homes from the last 25 years with three-car garages. We grind, repair "
-        "and flake them, usually in a day.",
+        "and flake them.",
         "In Poplar Grove we coat garages, basements and patios, in town and at Candlewick Lake."),
 }
 for _slug, (_g, _c) in OLD_BLURBS.items():

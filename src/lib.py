@@ -146,7 +146,7 @@ TEL = f"tel:{S.PHONE_E164}"
 # ------------------------------------------------------------------ site structure
 SERVICES = [
     ("/garage-floor-coating", "Garage Floor Coating", "g16",
-     "Ground, repaired and full-flaked 1-, 2- and 3-car garages. Built for salt, hot tires and oil. Most are done in a day."),
+     "Ground, repaired and full-flaked 1-, 2- and 3-car garages. Built for salt, hot tires and oil."),
     ("/basement-floor-coating", "Basement Floor Coating", "g6",
      "A sealed floor that handles a little damp, wipes clean and doesn't hold smells the way carpet does."),
     ("/flake-epoxy-flooring", "Flake Epoxy Flooring", "g19",
@@ -261,7 +261,7 @@ def proof():
 def steps_section(bg="section--stone", intro="No showroom, no upsell, no week-long project. Here's the whole thing.", cta=None):
     lis = "".join(f'<li data-reveal style="--i:{i}"><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(STEPS))
     return f'''<section class="section {bg}"><div class="wrap">
-{head("How it works", "Free estimate, one day of work, back in your garage", intro)}
+{head("How it works", "Free estimate, professional install, back in your garage", intro)}
 <ol class="steps">{lis}</ol>
 {cta or cta_row()}
 </div></section>'''
@@ -340,7 +340,7 @@ def faq_section(keys, extra=None, h2="Common questions", bg="", eyebrow="FAQ"):
     return html_, schema
 
 def cta_band(h2="Get a price on your floor", p=None, img="g13", href="#quote"):
-    p = p or "Free in-home estimate and a written price. Most floors are done in one day."
+    p = p or "Free in-home estimate and a written price. No pressure, no obligation."
     return f'''<section class="cta-band"><div class="cta-band__bg">{photo(img, "100vw")}</div><div class="wrap" data-reveal>
 <span class="eyebrow">Free estimate</span><h2>{h2}</h2><p>{p}</p>
 <div class="hero__actions"><a class="btn btn--primary" href="{href}">Get My Free Estimate</a><a class="btn btn--ghost" href="{TEL}">{ICON["phone"]}Call {S.PHONE}</a></div>

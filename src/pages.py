@@ -32,7 +32,7 @@ def service_list(city=None):
 WHY_US = [
     ("Family owned and local", f"Based in Pecatonica and working concrete in this area since {S.FOUNDED}, with over 30 years of concrete experience."),
     ("We grind every floor", "No acid etching and no shortcuts on prep. It's the difference between a floor that lasts and one that peels."),
-    ("Most floors done in a day", "One-, two- and three-car garages are usually a single day of work."),
+    ("Done right, not rushed", "Every floor gets the time its prep needs. You get the schedule at the estimate."),
     ("A written price", "Free in-home estimate. The price on it is the price you pay."),
     ("Discounts that matter", "15% off for seniors, veterans and first responders."),
     ("Insured, certified installers", "The people on your floor are our crew, trained on the systems we install."),
@@ -54,7 +54,7 @@ def home():
     path = "/"
     body = hero(kept(path, "h1"),
                 "Flake epoxy floors for garages, basements and porches, ground, repaired and coated by a family crew from "
-                "Pecatonica. Most floors are done in one day.",
+                "Pecatonica.",
                 "home", hero_alt("home"), eyebrow="Pecatonica, IL &middot; Serving Rockford and the Stateline")
     body += proof()
     body += steps_section()
@@ -70,8 +70,7 @@ def home():
                   f"<p>That concrete background is the point. A coating is only as good as the slab under it, so we grind every "
                   f"floor, fix the cracks and pits, and only then put down a system thick enough to handle salt, hot tires and "
                   f"years of Illinois winters.</p>"
-                  f"<p>We install flake, quartz, metallic and solid-color systems. Most homeowners pick flake, and most garages "
-                  f"are done in a day.</p>",
+                  f"<p>We install flake, quartz and solid-color systems. Most homeowners pick flake.</p>",
                   "g26", bg="section--stone")
     body += why_holds_section()
     body += services_section(lead="Real photos from real jobs. Pick a floor to see how we do it.")
@@ -80,7 +79,7 @@ def home():
     fq, fs = faq_section(["time", "cure", "cost", "paint", "grind", "warranty"], bg="section--stone")
     body += fq + cta_band()
     page(path, kept(path, "title"),
-         "Flake epoxy and concrete coating for garages, basements and porches in Rockford, IL. Family owned since 1997. Most floors done in a day.",
+         "Flake epoxy and concrete coating for garages, basements and porches in Rockford, IL. Family owned since 1997. Free estimates.",
          kept(path, "h1"), body, page_id="home", hero="home", schema=[fs], priority="1.0",
          note="H1 kept word for word even though it uses “Transform”; the extra coupon amounts that were marked up as H1s are now plain text.")
 
@@ -89,14 +88,13 @@ def garage():
     path = "/garage-floor-coating"
     crumbs = [("Home", "/"), ("Garage Floor Coating", None)]
     body = hero(kept(path, "h1"),
-                "Full-flake garage floors that stand up to road salt, hot tires and oil. Ground, repaired and coated in about a "
-                "day by a family crew from Pecatonica.", "garage", hero_alt("garage"), crumbs=crumbs)
+                "Full-flake garage floors that stand up to road salt, hot tires and oil. Ground, repaired and coated by a family crew from Pecatonica.", "garage", hero_alt("garage"), crumbs=crumbs)
     body += proof()
     body += split("Garage floors", "Epoxy garage floor coatings in Rockford, IL",
                   "<p>A bare garage floor in Rockford has a hard life. Every winter, salt brine drips off the car and soaks in. "
                   "It freezes, expands and pops off the surface, which is why so many garage floors are pitted by the door. Add "
                   "oil drips, tire marks and the dust that comes off untreated concrete, and the floor never looks clean.</p>"
-                  "<p>We fix that in about a day. We diamond-grind the slab, fill the cracks and pits, put down a base coat, "
+                  "<p>We fix that. We diamond-grind the slab, fill the cracks and pits, put down a base coat, "
                   "broadcast flake wall to wall and seal it with a clear topcoat. You end up with a floor that's sealed against "
                   "salt and oil, has a little texture for grip, and cleans up with a hose and a squeegee.</p>"
                   "<p>We do one-car detached garages in older neighborhoods and three-car garages in new subdivisions, and we "
@@ -107,12 +105,12 @@ def garage():
     body += mosaic(["g13", "g27", "g10", "g43", "g29"],
                    ["Blue-gray flake with the steps coated to match", "Blue flake with a coated back step",
                     "Gray flake under a workbench wall", "High-gloss gray flake", "Tan flake with a coated step"],
-                   h2="Garage floors we've done", lead="A few recent garages. Every one was ground, repaired and coated in about a day.")
+                   h2="Garage floors we've done", lead="A few recent garages. Every one was ground, repaired and coated by our crew.")
     body += offers_section()
     fq, fs = faq_section(["time", "cure", "cost", "paint", "grind", "empty", "cracks", "warranty"])
     body += fq + areas_section() + related(path) + cta_band()
     page(path, kept(path, "title"),
-         "Epoxy garage floor coatings in Rockford, IL. Diamond-ground, full-flake floors built for salt, hot tires and oil. Most done in one day.",
+         "Epoxy garage floor coatings in Rockford, IL. Diamond-ground, full-flake floors built for salt, hot tires and oil. Free estimates.",
          kept(path, "h1"), body, page_id="garage", hero="garage", crumbs=crumbs, priority="0.9",
          schema=[service_schema("Garage Floor Coating", svc_url(path), "Diamond-ground, full-broadcast flake garage floor coatings with a clear topcoat."), fs],
          note="H1 kept word for word (it uses “Transform”). H2 tightened.")
@@ -122,7 +120,7 @@ def basement():
     crumbs = [("Home", "/"), ("Basement Floor Coating", None)]
     body = hero(kept(path, "h1"),
                 "A sealed basement floor that handles a little damp, wipes clean and doesn't trap smells. Ground, repaired and "
-                "coated in about a day.", "basement", hero_alt("basement"), crumbs=crumbs)
+                "coated by a family crew.", "basement", hero_alt("basement"), crumbs=crumbs)
     body += proof()
     body += split("Basement floors", "A basement floor you can actually use",
                   "<p>Most basements around here start out the same way: bare or painted concrete that's dusty, dull and peeling "
@@ -173,8 +171,7 @@ def epoxy():
                   "topcoat. Hides dust and old imperfections and adds grip.</li>"
                   "<li><strong>Quartz.</strong> Colored quartz sand built up in layers. Very hard and very grippy, good for wet "
                   "areas and business floors.</li>"
-                  "<li><strong>Solid color.</strong> A clean single-color finish for workshops and utility spaces.</li>"
-                  "<li><strong>Metallic.</strong> A decorative, marbled finish for basements and showrooms.</li></ul>", "g18")
+                  "<li><strong>Solid color.</strong> A clean single-color finish for workshops and utility spaces.</li></ul>", "g18")
     rooms = [("Garages", "/garage-floor-coating"), ("Basements", "/basement-floor-coating"), ("Stairs and landings", None),
              ("Laundry and utility rooms", None), ("Mudrooms and entries", None), ("Workshops and pole buildings", None),
              ("Porches, stoops and patios", "/patio-and-porch-coating"), ("Shops and showrooms", "/commercial-epoxy-flooring")]
@@ -198,7 +195,7 @@ def epoxy():
     page(path, kept(path, "title"),
          "Epoxy floor coating for garages, basements, stairs, workshops and entries. Ground, repaired and coated by a family crew from Pecatonica, IL.",
          kept(path, "h1"), body, page_id="epoxy", hero="epoxy", crumbs=crumbs, priority="0.8",
-         schema=[service_schema("Epoxy Floor Coating", svc_url(path), "Epoxy floor coating systems (flake, quartz, solid and metallic) for concrete floors."), fs])
+         schema=[service_schema("Epoxy Floor Coating", svc_url(path), "Epoxy floor coating systems (flake, quartz and solid color) for concrete floors."), fs])
 
 def flake():
     path = "/flake-epoxy-flooring"
@@ -208,7 +205,7 @@ def flake():
                     "Built for garages that see salt every winter.", "flake", hero_alt("flake"), crumbs=crumbs)
     body += proof()
     body += split("How it's built", "What a flake floor is",
-                  "<p>A flake floor is built in layers, usually in a single day:</p><ol>"
+                  "<p>A flake floor is built in layers:</p><ol>"
                   "<li><strong>Ground concrete.</strong> We diamond-grind the slab to take off the weak top layer and open it up.</li>"
                   "<li><strong>Repairs.</strong> Cracks, pits and spalls are filled and ground flush.</li>"
                   "<li><strong>Base coat.</strong> A pigmented base coat goes down over the whole floor.</li>"
@@ -356,7 +353,7 @@ def about():
                   f"Hundreds of floors later, most of our calls still come from neighbors who saw a friend's garage.</p>", "g26")
     body += why_us(h2="How we work")
     body += services_section(h2="What we install", eyebrow="Services",
-                             lead="Flake, quartz, metallic and solid-color systems for garages, basements, porches, patios, stoops and business floors.")
+                             lead="Flake, quartz and solid-color systems for garages, basements, porches, patios, stoops and business floors.")
     body += f'''<section class="section section--stone"><div class="wrap split">
 <div data-reveal>{head("Good to know", "Good to know")}
 {facts([("Established", S.FOUNDED), ("Hours", S.HOURS_TEXT), ("Phone", f'<a href="{TEL}">{S.PHONE}</a>'),
@@ -397,7 +394,7 @@ def request_quote():
                 "city4", hero_alt("city4"), crumbs=crumbs)
     next_steps = [("We call you back", "Usually the same day, to ask a couple of questions and set a time."),
                   ("We look at the floor", "We measure, check the slab and bring flake samples. Takes about 30 minutes."),
-                  ("You get a written price", "No pressure. If you book, most floors are done in a day.")]
+                  ("You get a written price", "No pressure and no obligation.")]
     lis = "".join(f'<li data-reveal style="--i:{i}"><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(next_steps))
     body += f'''<section class="section section--stone"><div class="wrap">
 {head("Diedrich Epoxy Flooring", "What happens after you send it")}
@@ -507,7 +504,7 @@ def city_main(slug, idx):
     more_html = f"<p>More on {esc(name)}: {' &middot; '.join(more)}.</p>" if more else ""
     fx = facts([("Drive time", drive_text(c)), ("County", c["county"]),
                 ("We coat", "Garages, basements, porches, patios and shop floors"),
-                ("Estimates", "Free, at your place, with a written price"), ("Typical install", "About one day")])
+                ("Estimates", "Free, at your place, with a written price"), ("Schedule", "Set at your estimate")])
     body += split(f"Concrete coating in {esc(name)}", f"Concrete coating for {esc(name)} homes",
                   f"<p>{esc(c['local'])}</p><p>{esc(c['jobs'])}</p>{fx}{more_html}", GARAGE_PHOTOS[(idx * 3) % len(GARAGE_PHOTOS)])
     holds = "".join(f"<li><strong>{t}</strong>{d}</li>" for t, d in __import__("content").WHY_HOLDS)
@@ -542,16 +539,15 @@ def city_old_garage(slug, idx):
     crumbs = [("Home", "/"), ("Garage Floor Coating", "/garage-floor-coating"), (name, None)]
     hero_key = CITY_HEROES[idx % len(CITY_HEROES)]
     h1 = kept(path, "h1")
-    body = hero(h1, f"Garage floor coatings in {esc(label)}, ground, repaired and flaked in about a day by a family crew from Pecatonica.",
+    body = hero(h1, f"Garage floor coatings in {esc(label)}, ground, repaired and flaked by a family crew from Pecatonica.",
                 hero_key, hero_alt(hero_key), crumbs=crumbs, city=label)
     body += proof()
     link = f'<p><a class="link-arrow" href="{main_path(slug)}">Concrete coating in {esc(name)}</a></p>' if c.get("main") else ""
-    fx = facts([("Drive time", drive_text(c)), ("County", c["county"]), ("Typical install", "About one day"),
+    fx = facts([("Drive time", drive_text(c)), ("County", c["county"]), ("Schedule", "Set at your estimate"),
                 ("Park on it", f"After {S.DRIVE_ON}"), ("Estimates", "Free, with a written price")])
     body += split("Garage floors", f"Epoxy Garage Floor Coatings in {esc(label)}",
                   f"<p>{esc(c['g'])}</p><p>Every floor gets the same treatment: a full diamond grind, crack and pit repair, a base "
-                  f"coat with flake broadcast wall to wall, and a clear topcoat. Most one-, two- and three-car garages are done in "
-                  f"one day.</p>{fx}{link}", GARAGE_PHOTOS[(idx * 5 + 2) % len(GARAGE_PHOTOS)])
+                  f"coat with flake broadcast wall to wall, and a clear topcoat.</p>{fx}{link}", GARAGE_PHOTOS[(idx * 5 + 2) % len(GARAGE_PHOTOS)])
     body += included_section(img=GARAGE_PHOTOS[(idx * 5 + 7) % len(GARAGE_PHOTOS)], bg="section--stone")
     body += why_holds_section()
     body += steps_section(bg="")
@@ -566,7 +562,7 @@ def city_old_garage(slug, idx):
 {head("Nearby", "Nearby towns we serve")}{pills(near)}{cta_row()}</div></section>'''
     body += cta_band(h2=f"Get a price on your {esc(name)} garage")
     page(path, kept(path, "title"),
-         f"Epoxy garage floor coating in {label} ({c['county']}). Ground, full-flake floors built for salt and hot tires. Most done in a day.",
+         f"Epoxy garage floor coating in {label} ({c['county']}). Ground, full-flake floors built for salt and hot tires. Free estimates.",
          h1, body, page_id="city-garage", hero=hero_key, crumbs=crumbs, priority="0.5",
          schema=[service_schema("Garage Floor Coating", D + path, f"Epoxy flake garage floor coatings in {label}.", [label]), fs],
          note=_fix_note(path))
@@ -635,7 +631,7 @@ def thank_you():
 <section class="section"><div class="wrap">{head("What happens next", "Here's what to expect")}
 <ol class="steps"><li><h3>We call you back</h3><p>Usually the same day, to ask a couple of questions and set a time.</p></li>
 <li><h3>We look at the floor</h3><p>We measure, check the slab and bring flake samples so you can pick a color.</p></li>
-<li><h3>You get a written price</h3><p>No pressure. If you book, most floors are done in a day.</p></li></ol></div></section>'''
+<li><h3>You get a written price</h3><p>No pressure and no obligation.</p></li></ol></div></section>'''
     page("/thank-you", "Thank You | Diedrich Epoxy Flooring", "Thanks for contacting Diedrich Epoxy Flooring. We'll call you to set up your free estimate.",
          "Thanks. We got your request.", body, page_id="thank-you", hero="home", has_form=False, robots="noindex, follow",
          sitemap=False, kind="new", note="Shown after the form is sent. Fires the Lead conversion once per submission.")
